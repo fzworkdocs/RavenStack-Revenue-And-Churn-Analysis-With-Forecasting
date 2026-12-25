@@ -1,4 +1,4 @@
-# RavenStack-Revenue-And-Churn-Analysis
+# RavenStack-Revenue-And-Churn-Analysis-With Forecasting
 ### PostgreSQL + Power BI + Python 
 
 ## Project Overview
@@ -6,9 +6,11 @@ This project analyzes RavenStack's revenue performance, subscription downgrades,
 
 The analysis focuses on revenue leakage, Pro-tier downgrades, pricing and product-related churn, acquisition channel performance, and declining customer retention among 2024 cohorts. The goal is to identify at-risk customer segments and recommend data-driven strategies to improve retention and sustainable revenue growth.
 
+It also extends the analysis with an 8-week weekly support ticket volume forecast using backtested Simple Exponential Smoothing (SES) to support proactive staffing, SLA protection, surge readiness, and release planning without permanent over-hiring.
+
 ## Tools & Technologies
 - PostgreSQL & pgadmin
-- Python (pandas,scipy.stats,sqlalchemy)
+- Python (pandas,scipy.stats,sqlalchemy,statsmodels,sklearn)
 - Power BI, DAX & Power Query
 
 ## Key Insights
@@ -36,7 +38,7 @@ The analysis focuses on revenue leakage, Pro-tier downgrades, pricing and produc
 ![Churn Analysis](04_preview/03_churn_analysis.png)
 
 ### Ticket Volume Forecast
-![Ticket Volume Forecast]()
+![Ticket Volume Forecast](04_preview/04_ticket_volume_forecast.png)
 
 ## View Interactive Dashboard
 [Download Dashboard](https://drive.google.com/file/d/1fdW4f_W0KhfuMfZaaetEGbbaJwyOSLul/view?usp=drive_link)
@@ -48,6 +50,11 @@ The analysis focuses on revenue leakage, Pro-tier downgrades, pricing and produc
 - Monitor previously downgraded accounts and introduce targeted retention campaigns before churn occurs.
 - Investigate the Month 3 retention decline and improve onboarding and engagement during Month 2.
 - Analyze successful retention practices in Cybersecurity and partner acquisition channels to identify strategies applicable to higher-churn segments.
+
+## 8-Week Support Ticket Forecast
+- Forecast & Volatility: Using Simple Exponential Smoothing (SES), weekly volume is projected at 19 tickets/week (152 total) from Jan 5 – Feb 23, 2025, with a 95% prediction interval of 9–29 to account for historical swings (peaking at 33) alongside modest +1.8% YoY growth.
+- Model Performance: SES outperformed Holt's, ARIMA, Moving Average, and Naive baselines (MAE: 4.29, MAPE: 23.15%, **RMSE: 5.40), cutting average error by ~40% vs. the Naive baseline without overfitting.
+- Operational Action: Staff core shifts to the 19-ticket baseline, keep flexible surge capacity up to 29, treat any week above 29 as an anomaly to investigate, and avoid permanent over-hiring in favor of efficiency gains (macros, FAQ updates) and coordinated release planning.
 
 ## Dataset
 https://www.kaggle.com/datasets/rivalytics/saas-subscription-and-churn-analytics-dataset
